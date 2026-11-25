@@ -248,3 +248,65 @@
   .sechead { margin-bottom: 24px; }
   .slot .btn { min-height: 44px; }
 }
+
+/* ---------- internship opportunities ---------- */
+.intern-promo { position: relative; overflow: hidden; padding-block: clamp(56px, 7vw, 88px); background: linear-gradient(145deg, #f3f8ff, #fff 54%, #f5f9ff); border-top: 1px solid var(--line); }
+.intern-promo::before { content: ""; position: absolute; width: 440px; height: 440px; right: -200px; top: -230px; border: 1px solid rgba(31, 111, 242, .1); border-radius: 50%; box-shadow: 0 0 0 36px rgba(31, 111, 242, .025), 0 0 0 76px rgba(31, 111, 242, .02); pointer-events: none; }
+.intern-promo__intro { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .75fr); align-items: center; gap: clamp(28px, 6vw, 84px); }
+.intern-promo__copy { position: relative; z-index: 1; }
+.intern-promo__eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px; background: #e7f0ff; color: var(--blue-2); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.intern-promo__eyebrow .ic { color: var(--blue); }
+.intern-promo__copy h2 { max-width: 18ch; margin-top: 16px; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.06; letter-spacing: -.04em; }
+.intern-promo__subhead { margin-top: 14px; color: var(--blue-2); font-size: clamp(16px, 1.6vw, 19px); font-weight: 800; }
+.intern-promo__description { max-width: 67ch; margin-top: 10px; color: var(--muted); font-size: 15px; }
+.intern-promo__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.intern-promo__actions .btn--ghost { --bg: #fff; --fg: var(--ink); --bd: var(--line); }
+.intern-promo__art { position: relative; min-height: 250px; display: grid; place-items: center; }
+.intern-promo__ring { position: absolute; width: min(100%, 260px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0 36%, transparent 37%), conic-gradient(from 25deg, #dceaff, #f2f7ff, #d9eaff, #eaf3ff); box-shadow: 0 25px 60px -42px rgba(31, 111, 242, .65); animation: intern-promo-orbit 18s linear infinite; }
+.intern-promo__ring::before, .intern-promo__ring::after { content: ""; position: absolute; inset: 12%; border: 1px dashed rgba(31, 111, 242, .22); border-radius: 50%; }
+.intern-promo__ring::after { inset: 25%; border-style: solid; opacity: .55; }
+@keyframes intern-promo-orbit { to { transform: rotate(360deg); } }
+.intern-promo__art-card { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; width: 220px; padding: 20px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: var(--shadow-2); text-align: center; animation: intern-promo-float 5s ease-in-out infinite; }
+.intern-promo__art-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 5px; border-radius: 16px; background: linear-gradient(135deg, var(--sky), var(--blue)); color: #fff; }
+.intern-promo__art-card b { color: var(--ink); font-family: var(--f-display); font-size: 18px; }
+.intern-promo__art-card > span:not(.intern-promo__art-icon) { color: var(--muted); font-size: 12px; font-weight: 600; }
+.intern-promo__progress { display: flex; gap: 5px; width: 100%; margin-top: 10px; }
+.intern-promo__progress i { height: 5px; flex: 1; border-radius: 99px; background: #dce9fb; }
+.intern-promo__progress i:first-child, .intern-promo__progress i:nth-child(2) { background: linear-gradient(90deg, var(--sky), var(--blue)); }
+@keyframes intern-promo-float { 50% { transform: translateY(-7px); } }
+.intern-promo__tag { position: absolute; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; box-shadow: var(--shadow-1); color: var(--ink); font-size: 12px; font-weight: 800; }
+.intern-promo__tag .ic { color: var(--blue); }
+.intern-promo__tag--code { top: 16%; left: 0; }
+.intern-promo__tag--mentor { right: 0; bottom: 14%; }
+.intern-promo__domains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 4vw, 44px); }
+.intern-promo__domain { min-width: 0; padding: 19px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.88); box-shadow: var(--shadow-1); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.intern-promo__domain:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: var(--shadow-2); }
+.intern-promo__domain-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 12px; border-radius: 12px; background: #e8f1ff; color: var(--blue); }
+.intern-promo__domain-icon--security { background: #eeedff; color: #5655d9; }
+.intern-promo__domain-icon--design { background: #e3f7fa; color: #087f9d; }
+.intern-promo__domain h3 { font-size: 17px; letter-spacing: -.02em; }
+.intern-promo__domain p { margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.intern-promo__highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; margin-top: 18px; border: 1px solid rgba(127, 214, 255, .18); border-radius: 16px; background: rgba(127, 214, 255, .14); }
+.intern-promo__highlights li { min-height: 62px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--night); color: #eaf2ff; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.intern-promo__highlights .ic { color: var(--sky-2); }
+.intern-promo__highlights small { display: block; color: #a9bbdd; font-size: 10px; font-weight: 600; }
+@media (max-width: 900px) {
+  .intern-promo__intro { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .intern-promo__art { min-height: 230px; }
+  .intern-promo__domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intern-promo__domain:last-child { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
+  .intern-promo__highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .intern-promo__copy h2 { max-width: 14ch; }
+  .intern-promo__actions { display: grid; }
+  .intern-promo__actions .btn { width: 100%; }
+  .intern-promo__art { min-height: 210px; }
+  .intern-promo__ring { width: 205px; }
+  .intern-promo__tag--code { left: 0; }
+  .intern-promo__tag--mentor { right: 0; }
+  .intern-promo__domains { grid-template-columns: minmax(0, 1fr); }
+  .intern-promo__domain:last-child { grid-column: auto; width: 100%; }
+  .intern-promo__highlights { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .intern-promo__ring, .intern-promo__art-card { animation: none; } }
