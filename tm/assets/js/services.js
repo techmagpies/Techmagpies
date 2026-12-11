@@ -75,36 +75,49 @@
   var form = document.getElementById('svcForm');
   var err = document.getElementById('fErr');
   var done = document.getElementById('done');
-  var lastMail = '';
-  var lastBody = '';
-  function mailto(data) {
-    var subject = 'Service request — ' + data.svc + ' — ' + data.name;
-    lastBody = 'Service: ' + data.svc + '\nName: ' + data.name + '\nEmail: ' + data.email + '\n\nProject details:\n' + data.msg;
-    lastMail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody);
-    return lastMail;
-  }
+  var submitButton = form.querySelector('[type="submit"]');
+  var submitButtonHtml = submitButton.innerHTML;
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    var data = { svc: (form.svc.value || 'Something else'), name: form.name.value.trim(), email: form.email.value.trim(), msg: form.msg.value.trim() };
+    var data = { svc: (form.svc.value || 'Something else'), name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), msg: form.msg.value.trim() };
     function bad(message, field) { err.textContent = message; err.hidden = false; field.focus(); }
     if (!data.name) return bad('Enter your name so we know who to reply to.', form.name);
     if (!/^\S+@\S+\.\S+$/.test(data.email)) return bad('Enter a valid email address, for example name@example.com.', form.email);
     if (data.msg.length < 10) return bad('Add a few details about your project so we can give a useful answer.', form.msg);
     err.hidden = true;
-    window.location.href = mailto(data);
-    form.hidden = true;
-    done.hidden = false;
-    done.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  });
-  document.getElementById('reopen').addEventListener('click', function () { window.location.href = lastMail; });
-  document.getElementById('copy').addEventListener('click', function () {
-    var message = document.getElementById('copyMsg');
-    function copied() { message.textContent = 'Copied. Paste it into an email to ' + EMAIL + '.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastBody).then(copied, function () { message.textContent = 'Copy is blocked here. Email ' + EMAIL + ' directly.'; });
-    } else {
-      message.textContent = 'Copy is not supported here. Email ' + EMAIL + ' directly.';
-    }
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending request...';
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Service request — ' + data.svc + ' — ' + data.name,
+        _replyto: data.email,
+        service: data.svc,
+        name: data.name,
+        email: data.email,
+        phone: data.phone || 'Not provided',
+        project_details: data.msg
+      })
+    }).then(function (response) {
+      return response.json().then(function (result) {
+        if (!response.ok || !(result.success === true || result.success === 'true')) {
+          throw new Error(result.message || 'The email service rejected the request (HTTP ' + response.status + ').');
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, function () {
+        throw new Error('The email service returned an unreadable response (HTTP ' + response.status + ').');
+      });
+    }).catch(function (error) {
+      var detail = error && error.message;
+      err.textContent = (detail ? 'Could not send: ' + detail + ' ' : 'We could not send your request right now. ') +
+        'Please try again or email ' + EMAIL + ' directly. If this is the first submission, check that inbox for FormSubmit’s verification email.';
+      err.hidden = false;
+      submitButton.disabled = false;
+      submitButton.innerHTML = submitButtonHtml;
+    });
   });
 
   if (location.hash.indexOf('#svc-') === 0) setChip(location.hash.slice(5));

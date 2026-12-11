@@ -140,20 +140,16 @@
           </fieldset>
           <div class="fld"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" placeholder="Your name" required></div>
           <div class="fld"><label for="fMail">Email address</label><input id="fMail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="fld"><label for="fPhone">Mobile number <em>(optional)</em></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Your mobile number"></div>
           <div class="fld"><label for="fMsg">Project details</label><textarea id="fMsg" name="msg" rows="5" placeholder="Tell us about your project, timeline and any specific requirements" required></textarea></div>
           <p class="fld__err" id="fErr" role="alert" hidden></p>
           <button class="btn btn--primary btn--block" type="submit">Send request <span data-i="arrow-right" data-s="18"></span></button>
-          <p class="formcard__note">This opens your email app with the request ready to send to connect@techmagpies.com.</p>
+          <p class="formcard__note">Your request will be sent to connect@techmagpies.com.</p>
         </form>
-        <div class="done" id="done" hidden>
+        <div class="done" id="done" role="status" hidden>
           <span class="done__tick" data-i="check" data-s="30"></span>
-          <h3>Your email is ready to send</h3>
-          <p>We opened your email app with everything filled in. Press send and we will reply within 24 hours.</p>
-          <div class="done__act">
-            <button class="btn btn--primary" type="button" id="reopen">Open email again</button>
-            <button class="btn btn--ghost" type="button" id="copy">Copy details</button>
-          </div>
-          <p class="done__msg" id="copyMsg" role="status"></p>
+          <h3>Your request has been sent</h3>
+          <p>Thank you for reaching out. We will reply within 24 hours.</p>
         </div>
       </div>
     </div>
@@ -161,6 +157,6 @@
 </main>
 
 <div id="tm-footer"></div>
-<script src="assets/js/services.js"></script>
+<script src="assets/js/services.js?v=2"></script>
 </body>
 </html>
